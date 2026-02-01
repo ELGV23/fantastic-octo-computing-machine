@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Departamento</title>
+    
+    <!-- Fuentes y Tailwind -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+        
+        /* Animación del fondo */
+        @keyframes gradient-xy {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .animate-gradient {
+            background-size: 200% 200%;
+            animation: gradient-xy 15s ease infinite;
+        }
+
+        /* Ajustes para Django forms */
+        .django-form-container p {
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        /* Ocultar el bullet point de errores de Django */
+        .errorlist { list-style: none; padding: 0; margin: 0; }
+    </style>
+</head>
+<!-- Fondo animado "Chingón" -->
+<body class="bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900 min-h-screen flex items-center justify-center p-4 sm:p-6 animate-gradient text-slate-800">
+
+    <!-- Efecto de luz de fondo -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-purple-500/20 blur-[100px]"></div>
+        <div class="absolute top-[40%] -right-[10%] w-[40%] h-[40%] rounded-full bg-indigo-500/20 blur-[100px]"></div>
+    </div>
+
+    <!-- Card Principal con Glassmorphism -->
+    <div class="relative w-full max-w-lg bg-white/90 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden border border-white/20 transform transition-all hover:shadow-indigo-500/20">
+        
+        <!-- Header con diseño premium -->
+        <div class="relative bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 p-8 overflow-hidden group">
+            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+            
+            <div class="relative z-10">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm mb-4 text-white shadow-inner border border-white/10 group-hover:scale-110 transition-transform duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 012-2h11a2 2 0 012 2v11m-10 4h3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                </div>
+                <h2 class="text-3xl font-bold text-white tracking-tight">Nuevo Departamento</h2>
+                <p class="text-indigo-100 mt-2 font-light">Configura la estructura de tu organización.</p>
+            </div>
+        </div>
+
+        <!-- Formulario -->
+        <form method="post" class="p-8 django-form-container" id="departamento-form">
+            {% csrf_token %}
+            
+            <div id="django-form-wrapper" class="space-y-2">
+                {{form.as_p}}
+            </div>
+
+            <div class="mt-10">
+                <button type="submit" id="submit-btn" class="w-full relative overflow-hidden group bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-6 rounded-2xl transition-all duration-300 shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:-translate-y-1">
+                    <span class="relative z-10 flex items-center justify-center gap-2 text-lg">
+                        <span>Crear Departamento</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </span>
+                    <!-- Efecto brillo botón -->
+                    <div class="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-white/20 to-transparent z-0"></div>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const formWrapper = document.getElementById('django-form-wrapper');
+            const mainForm = document.getElementById('departamento-form');
+
+            // --- 1. LÓGICA DE ESTILOS (JS VANILLA) ---
+            if (formWrapper) {
+                // Labels
+                formWrapper.querySelectorAll('label').forEach(label => {
+                    label.className = "block text-sm font-semibold text-slate-600 mb-2 ml-1 transition-colors group-focus-within:text-indigo-600";
+                    // Añadir un pequeño icono opcional antes del label si quieres
+                });
+
+                // Inputs
+                const inputClasses = "w-full px-5 py-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 focus:bg-white transition-all duration-300 ease-out font-medium shadow-sm hover:border-indigo-300";
+                
+                formWrapper.querySelectorAll('input:not([type="hidden"]), textarea, select').forEach(input => {
+                    input.className = inputClasses;
+                    
+                    // Contenedor padre para efectos de foco
+                    input.parentElement.classList.add('group');
+                });
+
+                // Errores de Django (.errorlist)
+                formWrapper.querySelectorAll('.errorlist').forEach(ul => {
+                    // Quitamos las clases por defecto y aplicamos estilo de alerta roja
+                    ul.className = "hidden"; // Ocultamos la lista visual porque usaremos SweetAlert
+                    
+                    // Extraemos los errores para mostrarlos con SweetAlert
+                    const errors = [];
+                    ul.querySelectorAll('li').forEach(li => errors.push(li.textContent));
+                    
+                    if (errors.length > 0) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: '¡Ups! Revisa los datos',
+                            html: `<div class="text-left text-sm text-slate-600 space-y-1">${errors.map(e => `<div class="flex items-center gap-2"><span class="text-red-500">●</span> ${e}</div>`).join('')}</div>`,
+                            confirmButtonText: 'Entendido',
+                            confirmButtonColor: '#4f46e5',
+                            customClass: {
+                                popup: 'rounded-2xl',
+                                confirmButton: 'rounded-xl px-6 py-3'
+                            }
+                        });
+                        
+                        // Pintar bordes rojos en los inputs cercanos
+                        const inputSibling = ul.parentElement.querySelector('input, textarea, select');
+                        if(inputSibling) {
+                            inputSibling.classList.add('border-red-500', 'bg-red-50', 'text-red-900', 'placeholder-red-300');
+                            inputSibling.classList.remove('border-slate-200', 'bg-slate-50');
+                        }
+                    }
+                });
+            }
+
+            // --- 2. LÓGICA SWEETALERT AL ENVIAR ---
+            if (mainForm) {
+                mainForm.addEventListener('submit', function(e) {
+                    // No prevenimos el default (e.preventDefault()) porque queremos que Django reciba el POST.
+                    // Pero mostramos una alerta de carga inmediata.
+                    
+                    // Pequeña validación frontend básica antes de enviar (opcional)
+                    const inputs = mainForm.querySelectorAll('input[required]');
+                    let valid = true;
+                    inputs.forEach(i => { if(!i.value) valid = false; });
+
+                    if(valid) {
+                        Swal.fire({
+                            title: 'Procesando...',
+                            text: 'Creando el departamento en el sistema',
+                            icon: 'info',
+                            allowOutsideClick: false,
+                            allowEscapeKey: false,
+                            showConfirmButton: false,
+                            didOpen: () => {
+                                Swal.showLoading();
+                            },
+                            background: '#fff',
+                            color: '#1e293b'
+                        });
+                        // El formulario se enviará normalmente después de esto y la página recargará
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
