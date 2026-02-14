@@ -117,3 +117,11 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+###CONFIGURACION DE AUTENTIFICACION##
+LOGIN_REDIRECT_URL = '/home/'
+
+
+##CONFIGURACION DE ARCHIVOS MEDIA ####
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / 'media'

@@ -15,6 +15,7 @@ class Empleados(models.Model):
     puesto = models.CharField(max_length=100)
     departamento = models.ForeignKey(Departamento, on_delete=models.CASCADE)
     fecha_inicio = models.DateTimeField(auto_now_add=True)
+    foto_perfil = models.ImageField(upload_to='fotos_perfil/', null=True, blank=True)
     
 
     

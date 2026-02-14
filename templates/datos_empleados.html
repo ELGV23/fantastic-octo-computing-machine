@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Empleados</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- DataTables CSS -->
+    <link 
+        rel="stylesheet" 
+        href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css"
+    >
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen p-8">
+
+    <div class="max-w-6xl mx-auto bg-white rounded-xl shadow-lg p-6">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6">
+            👥 Lista de Empleados
+        </h1>
+
+        <table id="empleadosTable" class="display w-full">
+            <thead>
+                <tr class="text-left">
+                    <th>Foto</th>
+                    <th>Puesto</th>
+                    <th>Departamento</th>
+                    <th>Fecha de inicio</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for empleado in empleados %}
+                <tr class="hover:bg-gray-50 transition">
+                    <td class="py-3">
+                        {% if empleado.foto_perfil %}
+                            <img 
+                                src="{{ empleado.foto_perfil.url }}" 
+                                alt="Foto de {{ empleado.user.username }}"
+                                class="w-12 h-12 rounded-full object-cover border"
+                            >
+                        {% else %}
+                            <div class="w-12 h-12 rounded-full bg-gray-300 flex items-center justify-center text-gray-600">
+                                ?
+                            </div>
+                        {% endif %}
+                    </td>
+
+                    <td class="font-medium text-gray-800">
+                        {{ empleado.puesto }}
+                    </td>
+
+                    <td class="text-gray-600">
+                        {{ empleado.departamento }}
+                    </td>
+
+                    <td class="text-gray-500">
+                        {{ empleado.fecha_inicio|date:"d/m/Y" }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $('#empleadosTable').DataTable({
+                language: {
+                    search: "Buscar:",
+                    lengthMenu: "Mostrar _MENU_ empleados",
+                    info: "Mostrando _START_ a _END_ de _TOTAL_ empleados",
+                    paginate: {
+                        next: "Siguiente",
+                        previous: "Anterior"
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
